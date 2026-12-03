@@ -50,10 +50,79 @@ button,input{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100
  <div class="card searchable" onclick="go('lib-oceano')" style="cursor:pointer">><div class="symbol">♧</div><span class="tag">Natureza</span><h3>Os segredos do oceano</h3><p>Ecossistemas profundos e espécies fascinantes do mundo marinho.</p></div>
   <div class="card searchable" onclick="go('lib-codigos')" style="cursor:pointer">><div class="symbol">⌘</div><span class="tag">Curiosidades</span><h3>Códigos e mensagens</h3><p>Uma introdução à história das cifras e da comunicação secreta.</p></div>
  </div></section>
- <section class="page" id="enigmas"><div class="eyebrow">Desafio de lógica</div><h1>Enigmas</h1><p class="lead">Leia com atenção. Uma resposta correta rende experiência para sua jornada.</p><div class="card" style="max-width:700px;margin-top:22px"><span class="tag">DESAFIO #001 · FÁCIL</span><h2 style="margin-top:13px">O que tem cidades, mas não tem casas; florestas, mas não tem árvores; e rios, mas não tem água?</h2><div class="toolbar"><input class="search" id="riddleAnswer" placeholder="Digite sua resposta..."><button class="btn" style="margin:0" onclick="answerRiddle()">Responder</button></div><p id="riddleFeedback" class="muted" style="font:13px Arial,sans-serif"></p></div></section>
- <section class="page" id="quiz"><div class="eyebrow">Conhecimento & descoberta</div><h1>Quiz</h1><p class="lead">Uma pergunta rápida para testar seus conhecimentos.</p><div class="card" style="max-width:700px;margin-top:22px"><span class="tag">QUIZ #001</span><h2 style="margin-top:13px">Qual planeta é conhecido como Planeta Vermelho?</h2><div id="quizOptions" style="display:grid;gap:9px;margin-top:20px"><button class="btn secondary" onclick="answerQuiz(this,'Vênus')">Vênus</button><button class="btn secondary" onclick="answerQuiz(this,'Marte')">Marte</button><button class="btn secondary" onclick="answerQuiz(this,'Júpiter')">Júpiter</button><button class="btn secondary" onclick="answerQuiz(this,'Mercúrio')">Mercúrio</button></div><p id="quizFeedback" class="muted" style="font:13px Arial,sans-serif"></p></div></section>
- <section class="page" id="games"><div class="eyebrow">Intervalo de exploração</div><h1>Jogos</h1><p class="lead">Pequenos desafios para exercitar a memória e a atenção.</p><div class="grid" style="margin-top:22px"><div class="card"><div class="symbol">▦</div><h3>Caça-palavras</h3><p>Encontre palavras escondidas entre letras embaralhadas.</p><button class="btn secondary" onclick="alert('O caça-palavras será adicionado em uma próxima atualização!')">Em breve</button></div><div class="card"><div class="symbol">◈</div><h3>Memória</h3><p>Combine símbolos iguais e treine sua memória.</p><button class="btn secondary" onclick="alert('O jogo da memória será adicionado em uma próxima atualização!')">Em breve</button></div><div class="card"><div class="symbol">⌁</div><h3>Desafio relâmpago</h3><p>Responda uma pergunta antes que o tempo termine.</p><button class="btn secondary" onclick="go('quiz')">Jogar quiz</button></div></div></section>
- <section class="page" id="lore"><div class="eyebrow">Mitologia & tradição oral</div><h1>Lendas e mitologia</h1><p class="lead">Explore narrativas de diferentes povos com respeito às suas origens e tradições.</p><div class="grid" style="margin-top:22px"><div class="card"><div class="symbol">☀</div><h3>Mitologia grega</h3><p>Deuses, heróis e narrativas da Grécia antiga.</p></div><div class="card"><div class="symbol">𓂀</div><h3>Mitologia egípcia</h3><p>Cosmologia, divindades e símbolos do Egito antigo.</p></div><div class="card"><div class="symbol">✺</div><h3>Lendas brasileiras</h3><p>Personagens e histórias presentes no folclore brasileiro.</p></div><div class="card"><div class="symbol">☯</div><h3>Tradições asiáticas</h3><p>Narrativas e criaturas de diferentes culturas asiáticas.</p></div></div></section>
+id="enigmas"
+<section class="page" id="quiz">
+<div class="eyebrow">Conhecimento & descoberta</div>
+<h1>Quiz</h1>
+<p class="lead">Responda às perguntas e descubra sua pontuação.</p>
+
+<div class="card" style="max-width:700px;margin-top:22px">
+<span class="tag" id="quizNumber">QUIZ #001</span>
+<h2 id="quizQuestion" style="margin-top:13px"></h2>
+
+<div id="quizOptions" style="display:grid;gap:9px;margin-top:20px"></div>
+
+<p id="quizFeedback" class="muted"></p>
+
+<button class="btn secondary" id="nextQuestion" onclick="nextQuizQuestion()" style="display:none">
+Próxima pergunta
+</button>
+
+<div id="quizResult" style="display:none">
+<h2>Quiz concluído!</h2>
+<p id="quizScore"></p>
+<button class="btn" onclick="restartQuiz()">Jogar novamente</button>
+</div>
+</div>
+</section>
+<section class="page" id="games">
+<div class="eyebrow">Intervalo de exploração</div>
+<h1>Jogos</h1>
+<p class="lead">Pequenos desafios para exercitar a memória e a atenção.</p>
+
+<div class="grid" style="margin-top:22px">
+
+<div class="card">
+<div class="symbol">▦</div>
+<h3>Caça-palavras</h3>
+<p>Encontre palavras escondidas entre letras embaralhadas.</p>
+<button class="btn secondary" onclick="go('wordsearch')">Jogar agora</button>
+</div>
+
+<div class="card">
+<div class="symbol">◈</div>
+<h3>Memória</h3>
+<p>Combine símbolos iguais e treine sua memória.</p>
+<button class="btn secondary" onclick="go('memory')">Jogar agora</button>
+</div>
+
+<div class="card">
+<div class="symbol">⌁</div>
+<h3>Desafio relâmpago</h3>
+<p>Responda uma pergunta antes que o tempo termine.</p>
+<button class="btn secondary" onclick="go('quiz')">Jogar quiz</button>
+</div>
+
+</div>
+<section class="page" id="lore">
+  <div class="eyebrow">Sabedoria ancestral</div>
+  <h1>Lendas & Mitologia</h1>
+  <p class="lead">Explore mitos, criaturas lendárias e histórias antigas de diferentes culturas.</p>
+
+  <div class="card searchable">
+    <div class="symbol">☽</div>
+    <span class="tag">MITOLOGIA GREGA</span>
+    <h3>Os deuses do Olimpo</h3>
+    <p>Conheça as histórias de Zeus, Atena, Poseidon e outros deuses da Grécia Antiga.</p>
+  </div>
+
+  <div class="card searchable">
+    <div class="symbol">♜</div>
+    <span class="tag">LENDAS ANTIGAS</span>
+    <h3>O Rei Arthur</h3>
+    <p>Descubra a lenda da espada Excalibur e dos cavaleiros da Távola Redonda.</p>
+  </div>
+</section>
  <section class="page" id="events"><div class="eyebrow">Agenda do desconhecido</div><h1>Eventos</h1><p class="lead">Desafios semanais, grandes histórias mensais e acontecimentos surpresa.</p><div class="card" style="margin-top:22px"><span class="tag">EVENTO DE BOAS-VINDAS</span><h2 style="margin-top:12px">A primeira investigação</h2><p class="muted" style="font:13px/1.7 Arial,sans-serif">Complete o enigma inicial e comece sua coleção de conquistas. Mais eventos serão adicionados durante as próximas atualizações.</p><button class="btn" onclick="go('enigmas')">Começar investigação</button></div><div class="notice">Os eventos desta versão são demonstrativos. O calendário real e os eventos compartilhados serão configurados na publicação.</div></section>
  <section class="page" id="store"><div class="eyebrow">Mercado dos exploradores</div><h1>Loja</h1><p class="lead">Uma loja direta e organizada. Use suas moedas para adquirir itens cosméticos.</p><div class="stat" style="display:inline-block;margin:16px 0"><small>Seu saldo</small><strong><span id="storeCoins">100</span> ◈</strong></div><div class="card" id="storeItems">
   <div class="item-row"><div><h3>Moldura Vinho</h3><p>Uma moldura elegante para seu perfil.</p></div><div><span class="price">30 ◈</span><br><button class="btn secondary" onclick="buy('Moldura Vinho',30)" style="margin-top:8px">Comprar</button></div></div>
@@ -74,7 +143,87 @@ function level(){return Math.floor(data.xp/100)+1}
 function update(){let l=level(),inLevel=data.xp%100;['homeLevel','profileLevel'].forEach(id=>document.getElementById(id).textContent=l);['homeXp','profileXp'].forEach(id=>document.getElementById(id).textContent=data.xp+' XP');['homeCoins','storeCoins','profileCoins'].forEach(id=>document.getElementById(id).textContent=data.coins);['homeBadges','profileBadges'].forEach(id=>document.getElementById(id).textContent=data.badges.length);document.getElementById('topName').textContent=data.name;document.getElementById('profileName').textContent=data.name;document.getElementById('nameInput').value=data.name==='Visitante'?'':data.name;document.getElementById('xpBar').style.width=inLevel+'%';document.getElementById('xpText').textContent=inLevel+' / 100 XP';document.getElementById('badges').innerHTML=data.badges.length?data.badges.map(x=>'<span class="tag">✦ '+x+'</span>').join(' '):'<span class="tag">Ainda não desbloqueadas</span>';document.getElementById('profileTitle').textContent=l>=5?'Mestre dos Mistérios':l>=3?'Investigador':'Novato'}
 function award(xp,coins,badge){data.xp+=xp;data.coins+=coins;if(badge&&!data.badges.includes(badge))data.badges.push(badge);save()}
 function answerRiddle(){let a=document.getElementById('riddleAnswer').value.trim().toLowerCase();let f=document.getElementById('riddleFeedback');if(['mapa','um mapa','mapa!'].includes(a)){if(!data.badges.includes('Primeiro enigma')){award(30,15,'Primeiro enigma');f.textContent='Correto! Um mapa mostra cidades, florestas e rios sem conter esses lugares de verdade. +30 XP e +15 moedas.'}else f.textContent='Você já resolveu este enigma. Muito bem!'}else f.textContent='Ainda não. Pense em algo que representa lugares, mas não é o próprio lugar.'}
-function answerQuiz(btn,a){let f=document.getElementById('quizFeedback');if(a==='Marte'){if(!data.badges.includes('Olhar curioso')){award(20,10,'Olhar curioso');f.textContent='Resposta correta! Marte é conhecido como Planeta Vermelho. +20 XP e +10 moedas.'}else f.textContent='Correto! Você já recebeu a recompensa deste quiz.'}else f.textContent='Não é essa. Tente novamente!'}
+const quizQuestions = [
+{question:"Qual planeta é conhecido como Planeta Vermelho?",options:["Vênus","Marte","Júpiter","Mercúrio"],answer:"Marte"},
+{question:"Qual é o maior oceano da Terra?",options:["Atlântico","Índico","Pacífico","Ártico"],answer:"Pacífico"},
+{question:"Quantos lados tem um hexágono?",options:["Cinco","Seis","Sete","Oito"],answer:"Seis"},
+{question:"Qual é o maior planeta do Sistema Solar?",options:["Terra","Saturno","Júpiter","Netuno"],answer:"Júpiter"},
+{question:"Qual animal é conhecido como rei da selva?",options:["Tigre","Leão","Lobo","Urso"],answer:"Leão"}
+];
+
+let currentQuestion = 0;
+let quizPoints = 0;
+let quizAnswered = false;
+
+function showQuizQuestion(){
+let q = quizQuestions[currentQuestion];
+document.getElementById('quizNumber').textContent = 'QUIZ #' + String(currentQuestion + 1).padStart(3,'0');
+document.getElementById('quizQuestion').textContent = q.question;
+document.getElementById('quizFeedback').textContent = '';
+document.getElementById('nextQuestion').style.display = 'none';
+document.getElementById('quizResult').style.display = 'none';
+document.getElementById('quizOptions').style.display = 'grid';
+document.getElementById('quizOptions').innerHTML = '';
+
+quizAnswered = false;
+
+q.options.forEach(option => {
+let btn = document.createElement('button');
+btn.className = 'btn secondary';
+btn.textContent = option;
+btn.onclick = () => answerQuiz(btn,option);
+document.getElementById('quizOptions').appendChild(btn);
+});
+}
+
+function answerQuiz(btn,answer){
+if(quizAnswered) return;
+quizAnswered = true;
+
+let correct = quizQuestions[currentQuestion].answer;
+let buttons = document.querySelectorAll('#quizOptions button');
+
+buttons.forEach(button => button.disabled = true);
+
+if(answer === correct){
+quizPoints++;
+document.getElementById('quizFeedback').textContent = 'Resposta correta! Muito bem!';
+if(currentQuestion === 0 && !data.badges.includes('Olhar curioso')){
+award(20,10,'Olhar curioso');
+}
+}else{
+document.getElementById('quizFeedback').textContent = 'Não foi dessa vez! A resposta correta era ' + correct + '.';
+}
+
+document.getElementById('nextQuestion').style.display = 'inline-block';
+if(currentQuestion === quizQuestions.length - 1){
+document.getElementById('nextQuestion').textContent = 'Ver resultado';
+}
+}
+
+function nextQuizQuestion(){
+if(!quizAnswered) return;
+
+if(currentQuestion < quizQuestions.length - 1){
+currentQuestion++;
+showQuizQuestion();
+}else{
+document.getElementById('quizOptions').style.display = 'none';
+document.getElementById('nextQuestion').style.display = 'none';
+document.getElementById('quizNumber').textContent = 'RESULTADO';
+document.getElementById('quizQuestion').textContent = '';
+document.getElementById('quizResult').style.display = 'block';
+document.getElementById('quizScore').textContent = 'Você acertou ' + quizPoints + ' de ' + quizQuestions.length + ' perguntas!';
+}
+}
+
+function restartQuiz(){
+currentQuestion = 0;
+quizPoints = 0;
+showQuizQuestion();
+}
+
+showQuizQuestion();
 function buy(name,cost){let f=document.getElementById('storeFeedback');if(data.owned.includes(name)){f.textContent='Você já possui esse item.';return}if(data.coins<cost){f.textContent='Você ainda não tem moedas suficientes.';return}data.coins-=cost;data.owned.push(name);save();f.textContent='Item adquirido: '+name+'. Ele foi adicionado à sua coleção.'}
 function saveName(){let n=document.getElementById('nameInput').value.trim();if(!n){alert('Digite um nome primeiro.');return}data.name=n.slice(0,18);save();alert('Nome atualizado!')}
 document.getElementById('libSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#libraryGrid .searchable').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
