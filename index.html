@@ -1,529 +1,7 @@
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mystery Hub - Julio Cesar</title>
-  <style>
-    :root {
-      --bg: #080509;
-      --panel: #140d13;
-      --panel-2: #1c121a;
-      --border: #311f2c;
-      --accent: #e8b382;
-      --wine: #6d1b38;
-      --text: #f7f3f6;
-      --muted: #b7acb4;
-      --ok: #2ea043;
-      --err: #d9534f;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: radial-gradient(circle at 80% 0%, #2d1424 0%, var(--bg) 55%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      min-height: 100vh;
-    }
-
-    .app { display: flex; min-height: 100vh; }
-
-    .sidebar {
-      width: 245px;
-      background: #0d080c;
-      border-right: 1px solid var(--border);
-      padding: 22px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 20;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 8px 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .crest {
-      width: 36px;
-      height: 42px;
-      border-radius: 6px 6px 18px 18px;
-      border: 1px solid var(--border);
-      background: linear-gradient(160deg, #2a1423, #120a10);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .brand b { display: block; letter-spacing: 0.12em; font-size: 13px; }
-    .brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: 0.14em; margin-top: 2px; }
-
-    .nav-label { font-size: 10px; letter-spacing: 0.16em; color: var(--muted); padding: 8px 10px; }
-
-    .nav-btn {
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: left;
-      margin-bottom: 4px;
-    }
-
-    .nav-btn:hover { background: var(--panel); color: var(--text); }
-
-    .nav-btn.ativo {
-      background: linear-gradient(90deg, rgba(109, 27, 56, 0.45), rgba(28, 18, 26, 0.8));
-      border-color: #552336;
-      color: var(--text);
-    }
-
-    .sidebar-footer {
-      font-size: 11px;
-      color: var(--muted);
-      padding: 10px 8px 0;
-      border-top: 1px solid var(--border);
-      line-height: 1.4;
-    }
-
-    .main {
-      margin-left: 245px;
-      flex: 1;
-      padding: 24px 32px 60px;
-      max-width: calc(100% - 245px);
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .breadcrumb { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-
-    .pill {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .pill-moedas { color: var(--accent); font-weight: 600; cursor: default; }
-
-    .avatar-mini {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--wine);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .kicker { color: var(--accent); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; }
-    h1.titulo-sec { font-family: Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 400; margin-bottom: 8px; }
-    .subtitulo { color: var(--muted); font-size: 15px; margin-bottom: 24px; line-height: 1.5; }
-
-    .secao { display: none; }
-    .secao.ativa { display: block; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .card h3 { font-size: 19px; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 14px; line-height: 1.45; }
-
-    .btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:hover:not(:disabled) { border-color: var(--accent); background: #261823; }
-    .btn-primario { background: var(--wine); border-color: #8c2649; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .caixa {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      margin-bottom: 22px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .pergunta-serif { font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 400; margin-bottom: 20px; line-height: 1.3; }
-    .opcoes { display: flex; flex-direction: column; gap: 10px; }
-
-    .opcao-btn {
-      width: 100%;
-      background: #100a0f;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 13px 16px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .opcao-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--panel-2); }
-    .opcao-btn.correta { border-color: var(--ok); background: rgba(46, 160, 67, 0.18); }
-    .opcao-btn.errada { border-color: var(--err); background: rgba(217, 83, 79, 0.18); }
-
-    .feedback { margin-top: 14px; min-height: 22px; font-size: 14px; color: var(--accent); }
-
-    .input-texto, select, textarea {
-      width: 100%;
-      background: #0f090e;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 11px 14px;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .capa-lenda {
-      height: 130px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 14px;
-      margin-bottom: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .capa-lenda .simbolo-capa { position: absolute; top: 10px; right: 14px; font-size: 34px; opacity: 0.25; }
-
-    .leitor-lenda {
-      background: var(--panel);
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-
-    .leitor-lenda p { color: var(--text); line-height: 1.75; margin-bottom: 14px; font-size: 15px; }
-
-    .arena-jogo {
-      background: var(--panel);
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .grid-memoria {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(60px, 1fr));
-      gap: 10px;
-      max-width: 360px;
-      margin: 14px 0;
-    }
-
-    .carta-mem {
-      aspect-ratio: 1;
-      background: #0e080d;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .carta-mem.aberta { background: #271522; border-color: var(--accent); }
-
-    .cel-caca {
-      width: 36px;
-      height: 36px;
-      background: #0f090e;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cel-caca.marcada { background: var(--wine); border-color: var(--accent); }
-
-    @media (max-width: 780px) {
-      .sidebar {
-        position: fixed;
-        inset: auto 0 0 0;
-        width: 100%;
-        height: auto;
-        flex-direction: row;
-        padding: 6px;
-        overflow-x: auto;
-      }
-      .brand, .nav-label, .sidebar-footer { display: none; }
-      .nav-btn { width: auto; padding: 8px 10px; font-size: 12px; margin-bottom: 0; }
-      .main { margin-left: 0; max-width: 100%; padding: 18px 16px 76px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <aside class="sidebar">
-      <div>
-        <div class="brand">
-          <div class="crest">*</div>
-          <div>
-            <b>MYSTERY HUB</b>
-            <small>POR JULIO CESAR</small>
-          </div>
-        </div>
-        <div class="nav-label">NAVEGACAO</div>
-        <button type="button" class="nav-btn ativo" data-sec="inicio">Inicio</button>
-        <button type="button" class="nav-btn" data-sec="biblioteca">Biblioteca</button>
-        <button type="button" class="nav-btn" data-sec="enigmas">Enigmas</button>
-        <button type="button" class="nav-btn" data-sec="quiz">Quiz</button>
-        <button type="button" class="nav-btn" data-sec="jogos">Jogos</button>
-        <button type="button" class="nav-btn" data-sec="lendas">Lendas</button>
-        <button type="button" class="nav-btn" data-sec="eventos">Eventos</button>
-        <button type="button" class="nav-btn" data-sec="loja">Loja</button>
-        <button type="button" class="nav-btn" data-sec="perfil">Meu perfil</button>
-      </div>
-      <div class="sidebar-footer">
-        Criado por <b>Julio Cesar</b>.<br />
-        Salvo no navegador.
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="breadcrumb" id="breadcrumb">MYSTERY HUB / INICIO</div>
-        <div class="topbar-right">
-          <span class="pill pill-moedas"><span id="topo-moedas">100</span> moedas</span>
-          <button type="button" class="pill" id="topo-perfil-btn">
-            <span class="avatar-mini" id="topo-avatar">J</span>
-            <span id="topo-nome">Julio Cesar</span>
-          </button>
-        </div>
-      </header>
-
-      <section class="secao ativa" id="sec-inicio">
-        <div class="kicker">PORTAL OFICIAL DE JULIO CESAR</div>
-        <h1 class="titulo-sec">Mystery Hub</h1>
-        <p class="subtitulo">
-          Enigmas infinitos, quiz continuo, 13 jogos, 10 lendas com capas e leitor completo, eventos e loja com moedas.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <div>
-              <h3>Enigmas Infinitos</h3>
-              <p>Resolva charadas sem fim e ganhe moedas a cada acerto.</p>
-            </div>
-            <button type="button" class="btn btn-primario" data-ir="enigmas">Abrir Enigmas</button>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Quiz Continuo</h3>
-              <p>Responda uma pergunta e avance automaticamente para a proxima.</p>
-            </div>
-            <button type="button" class="btn btn-primario" data-ir="quiz">Jogar Quiz</button>
-          </div>
-          <div class="card">
-            <div>
-              <h3>13 Jogos e 10 Lendas</h3>
-              <p>Escolha um dos 13 jogos ou abra a capa de uma lenda para ler.</p>
-            </div>
-            <button type="button" class="btn" data-ir="jogos">Ver Jogos</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="secao" id="sec-biblioteca">
-        <div class="kicker">ARQUIVO DO HUB</div>
-        <h1 class="titulo-sec">Biblioteca</h1>
-        <p class="subtitulo">Acesso rapido as lendas e jogos do Mystery Hub.</p>
-        <div class="grid-2">
-          <div class="card">
-            <div>
-              <h3>10 Lendas Completas</h3>
-              <p>Cada lenda tem capa propria e texto completo para leitura.</p>
-            </div>
-            <button type="button" class="btn" data-ir="lendas">Ir para Lendas</button>
-          </div>
-          <div class="card">
-            <div>
-              <h3>13 Minijogos</h3>
-              <p>Memoria, Caca-palavras, Desafio Relampago, Reflexo, Calculo e mais.</p>
-            </div>
-            <button type="button" class="btn" data-ir="jogos">Ir para Jogos</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="secao" id="sec-enigmas">
-        <div class="kicker">CHARADAS E MISTERIOS</div>
-        <h1 class="titulo-sec">Enigmas Infinitos</h1>
-        <p class="subtitulo">Cada acerto rende +15 moedas e gera o proximo enigma.</p>
-        <div class="caixa">
-          <span class="badge" id="enigma-badge">ENIGMA #1</span>
-          <h2 class="pergunta-serif" id="enigma-texto"></h2>
-          <input type="text" class="input-texto" id="enigma-resposta" placeholder="Digite sua resposta..." autocomplete="off" />
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primario" id="btn-responder-enigma">Responder</button>
-            <button type="button" class="btn" id="btn-dica-enigma">Ver dica</button>
-            <button type="button" class="btn" id="btn-pular-enigma">Proximo enigma</button>
-          </div>
-          <div class="feedback" id="enigma-feedback"></div>
-        </div>
-      </section>
-
-      <section class="secao" id="sec-quiz">
-        <div class="kicker">CONHECIMENTO E DESCOBERTA</div>
-        <h1 class="titulo-sec">Quiz Infinito</h1>
-        <p class="subtitulo">Responda uma alternativa e a proxima pergunta vem em seguida.</p>
-        <div class="caixa">
-          <span class="badge" id="quiz-badge">QUIZ #001</span>
-          <h2 class="pergunta-serif" id="quiz-pergunta"></h2>
-          <div class="opcoes" id="quiz-opcoes"></div>
-          <div class="feedback" id="quiz-feedback"></div>
-        </div>
-      </section>
-
-      <section class="secao" id="sec-jogos">
-        <div class="kicker">ARCADE DO MISTERIO</div>
-        <h1 class="titulo-sec">Jogos (13 Modos)</h1>
-        <p class="subtitulo">Jogue os 13 modos abaixo e ganhe moedas.</p>
-
-        <div class="arena-jogo" id="arena-jogo" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <div>
-              <span class="badge" id="arena-badge" style="margin-bottom:4px;">JOGO ATIVO</span>
-              <h3 id="arena-titulo" style="font-size:22px;"></h3>
-            </div>
-            <button type="button" class="btn" id="btn-fechar-arena">Fechar jogo</button>
-          </div>
-          <div id="arena-conteudo"></div>
-          <div class="feedback" id="arena-feedback"></div>
-        </div>
-
-        <div class="grid-3" id="lista-jogos"></div>
-      </section>
-
-      <section class="secao" id="sec-lendas">
-        <div class="kicker">CRONICAS E MITOLOGIA</div>
-        <h1 class="titulo-sec">Lendas (10 Historias)</h1>
-        <p class="subtitulo">Clique em Ler lenda em qualquer capa para abrir e ler a historia.</p>
-
-        <div class="leitor-lenda" id="leitor-lenda" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
-            <span class="badge" id="leitor-badge" style="margin-bottom:0;">LENDA</span>
-            <button type="button" class="btn" id="btn-fechar-lenda">Fechar leitura</button>
-          </div>
-          <h2 class="pergunta-serif" id="leitor-titulo" style="margin-bottom:14px;"></h2>
-          <div id="leitor-corpo"></div>
-        </div>
-
-        <div class="grid-3" id="lista-lendas"></div>
-      </section>
-
-      <section class="secao" id="sec-eventos">
-        <div class="kicker">TEMPORADAS E MISSOES</div>
-        <h1 class="titulo-sec">Eventos</h1>
-        <p class="subtitulo">Resgate recompensas de eventos ativos.</p>
-        <div class="grid-2" id="lista-eventos"></div>
-      </section>
-
-      <section class="secao" id="sec-loja">
-        <div class="kicker">MERCADO ARCANO</div>
-        <h1 class="titulo-sec">Loja</h1>
-        <p class="subtitulo">Gaste suas moedas em titulos e avatares para o seu perfil.</p>
-        <div class="grid-3" id="lista-loja"></div>
-      </section>
-
-      <section class="secao" id="sec-perfil">
-        <div class="kicker">IDENTIDADE NO HUB</div>
-        <h1 class="titulo-sec">Meu Perfil</h1>
-        <p class="subtitulo">Altere seu nome, avatar, titulo e bio.</p>
-        <div class="caixa" style="max-width:560px;">
-          <label style="display:block; font-size:13px; color:var(--muted); margin-bottom:6px;">Nome de exibicao</label>
-          <input type="text" class="input-texto" id="perfil-nome-input" />
-
-          <label style="display:block; font-size:13px; color:var(--muted); margin-bottom:6px;">Sigla do Avatar (1 ou 2 letras)</label>
-          <input type="text" class="input-texto" id="perfil-avatar-input" maxlength="3" />
-
-          <label style="display:block; font-size:13px; color:var(--muted); margin-bottom:6px;">Titulo equipado</label>
-          <select id="perfil-titulo-select"></select>
-
-          <label style="display:block; font-size:13px; color:var(--muted); margin-bottom:6px;">Bio</label>
-          <textarea rows="3" id="perfil-bio-input"></textarea>
-
-          <button type="button" class="btn btn-primario" id="btn-salvar-perfil">Salvar perfil</button>
-          <div class="feedback" id="perfil-feedback"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
+<script>
     (function () {
-      const CHAVE_ESTADO = "mystery_hub_julio_cesar_v2";
-      const estadoPadrao = {
+      var CHAVE_ESTADO = "mystery_hub_julio_cesar_v3";
+      var estadoPadrao = {
         dono: "Julio Cesar",
         nome: "Julio Cesar",
         avatar: "JC",
@@ -536,29 +14,40 @@
         quizNum: 1
       };
 
-      let estado = Object.assign({}, estadoPadrao);
+      var estado = {};
+      for (var k in estadoPadrao) estado[k] = estadoPadrao[k];
+
       try {
-        const salvo = JSON.parse(localStorage.getItem(CHAVE_ESTADO) || "{}");
-        estado = Object.assign({}, estadoPadrao, salvo);
+        var salvo = JSON.parse(localStorage.getItem(CHAVE_ESTADO) || "{}");
+        if (salvo && typeof salvo === "object") {
+          for (var sk in salvo) {
+            if (salvo[sk] !== undefined) estado[sk] = salvo[sk];
+          }
+        }
       } catch (e) {}
 
       function salvarEstado() {
-        try { localStorage.setItem(CHAVE_ESTADO, JSON.stringify(estado)); } catch (e) {}
+        try {
+          localStorage.setItem(CHAVE_ESTADO, JSON.stringify(estado));
+        } catch (e) {}
         atualizarTopo();
       }
 
       function ganharMoedas(qtd) {
-        estado.moedas += qtd;
+        estado.moedas = Number(estado.moedas || 0) + Number(qtd || 0);
         salvarEstado();
       }
 
       function atualizarTopo() {
-        document.getElementById("topo-moedas").textContent = estado.moedas;
-        document.getElementById("topo-nome").textContent = estado.nome;
-        document.getElementById("topo-avatar").textContent = estado.avatar || "J";
+        var elMoedas = document.getElementById("topo-moedas");
+        var elNome = document.getElementById("topo-nome");
+        var elAvatar = document.getElementById("topo-avatar");
+        if (elMoedas) elMoedas.textContent = estado.moedas;
+        if (elNome) elNome.textContent = estado.nome;
+        if (elAvatar) elAvatar.textContent = estado.avatar || "J";
       }
 
-      const nomesSecao = {
+      var nomesSecao = {
         inicio: "INICIO",
         biblioteca: "BIBLIOTECA",
         enigmas: "ENIGMAS",
@@ -570,33 +59,65 @@
         perfil: "MEU PERFIL"
       };
 
-      function irPara(secId) {
-        document.querySelectorAll(".secao").forEach((s) => s.classList.remove("ativa"));
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("ativo"));
+      window.irPara = function (secId) {
+        var secoes = document.getElementsByClassName("secao");
+        for (var i = 0; i < secoes.length; i++) {
+          secoes[i].classList.remove("ativa");
+        }
 
-        const alvo = document.getElementById("sec-" + secId);
+        var botoes = document.getElementsByClassName("nav-btn");
+        for (var j = 0; j < botoes.length; j++) {
+          botoes[j].classList.remove("ativo");
+          if (botoes[j].getAttribute("data-sec") === secId) {
+            botoes[j].classList.add("ativo");
+          }
+        }
+
+        var alvo = document.getElementById("sec-" + secId);
         if (alvo) alvo.classList.add("ativa");
 
-        const btnNav = document.querySelector('.nav-btn[data-sec="' + secId + '"]');
-        if (btnNav) btnNav.classList.add("ativo");
-
-        document.getElementById("breadcrumb").textContent = "MYSTERY HUB / " + (nomesSecao[secId] || secId.toUpperCase());
+        var bc = document.getElementById("breadcrumb");
+        if (bc) bc.textContent = "MYSTERY HUB / " + (nomesSecao[secId] || secId.toUpperCase());
 
         if (secId === "perfil") preencherFormularioPerfil();
         if (secId === "loja") renderizarLoja();
         if (secId === "eventos") renderizarEventos();
+        window.scrollTo(0, 0);
+      };
+
+      function ligarBotoesNavegacao() {
+        var navBtns = document.getElementsByClassName("nav-btn");
+        for (var i = 0; i < navBtns.length; i++) {
+          (function (btn) {
+            btn.onclick = function () {
+              var sec = btn.getAttribute("data-sec");
+              if (sec) window.irPara(sec);
+            };
+          })(navBtns[i]);
+        }
+
+        var todosBotoes = document.getElementsByTagName("button");
+        for (var j = 0; j < todosBotoes.length; j++) {
+          (function (b) {
+            var destino = b.getAttribute("data-ir");
+            if (destino) {
+              b.onclick = function () {
+                window.irPara(destino);
+              };
+            }
+          })(todosBotoes[j]);
+        }
+
+        var btnPerfilTopo = document.getElementById("topo-perfil-btn");
+        if (btnPerfilTopo) {
+          btnPerfilTopo.onclick = function () {
+            window.irPara("perfil");
+          };
+        }
       }
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => irPara(btn.dataset.sec));
-      });
-      document.querySelectorAll("[data-ir]").forEach((btn) => {
-        btn.addEventListener("click", () => irPara(btn.dataset.ir));
-      });
-      document.getElementById("topo-perfil-btn").addEventListener("click", () => irPara("perfil"));
-
       // ENIGMAS INFINITOS
-      const bancoEnigmas = [
+      var bancoEnigmas = [
         { p: "Quanto mais voce tira de mim, maior eu fico. O que sou eu?", r: ["buraco", "um buraco"], d: "Pense na terra ou num pano rasgado." },
         { p: "Tenho cidades, mas nao tenho casas; tenho montanhas, mas nao tenho arvores; tenho agua, mas nao tenho peixes. O que sou?", r: ["mapa", "um mapa"], d: "Cabe dobrado no bolso." },
         { p: "Falo sem ter boca e ouco sem ter ouvidos. Nao tenho corpo, mas ganho vida com o vento. O que sou?", r: ["eco", "o eco"], d: "Repete o que voce fala em um vale." },
@@ -604,48 +125,68 @@
         { p: "Tenho chaves mas nao abro fechaduras; tenho espaco mas nao tenho quarto. O que sou?", r: ["teclado", "um teclado"], d: "Fica na mesa do computador." }
       ];
 
-      let enigmaAtual = null;
+      var enigmaAtual = null;
 
       function gerarEnigma() {
-        const base = bancoEnigmas[(estado.enigmaNum - 1) % bancoEnigmas.length];
-        const rodada = estado.enigmaNum > bancoEnigmas.length ? " (Rodada " + Math.ceil(estado.enigmaNum / bancoEnigmas.length) + ")" : "";
+        var idx = (Math.max(1, Number(estado.enigmaNum || 1)) - 1) % bancoEnigmas.length;
+        var base = bancoEnigmas[idx];
+        var rodada = estado.enigmaNum > bancoEnigmas.length ? " (Rodada " + Math.ceil(estado.enigmaNum / bancoEnigmas.length) + ")" : "";
         enigmaAtual = {
           texto: base.p + rodada,
           respostas: base.r,
           dica: base.d
         };
-        document.getElementById("enigma-badge").textContent = "ENIGMA #" + estado.enigmaNum;
-        document.getElementById("enigma-texto").textContent = enigmaAtual.texto;
-        document.getElementById("enigma-resposta").value = "";
-        document.getElementById("enigma-feedback").textContent = "";
+        var badge = document.getElementById("enigma-badge");
+        var texto = document.getElementById("enigma-texto");
+        var resp = document.getElementById("enigma-resposta");
+        var fb = document.getElementById("enigma-feedback");
+        if (badge) badge.textContent = "ENIGMA #" + estado.enigmaNum;
+        if (texto) texto.textContent = enigmaAtual.texto;
+        if (resp) resp.value = "";
+        if (fb) fb.textContent = "";
       }
 
-      document.getElementById("btn-responder-enigma").addEventListener("click", () => {
-        const chute = document.getElementById("enigma-resposta").value.toLowerCase().trim();
-        if (!chute) return;
-        if (enigmaAtual.respostas.includes(chute)) {
-          ganharMoedas(15);
-          estado.enigmaNum++;
-          salvarEstado();
-          document.getElementById("enigma-feedback").textContent = "Acertou! +15 moedas. Proximo enigma...";
-          setTimeout(gerarEnigma, 1000);
-        } else {
-          document.getElementById("enigma-feedback").textContent = "Ainda nao e essa. Tente outra ou veja uma dica.";
+      function ligarEnigmas() {
+        var btnResp = document.getElementById("btn-responder-enigma");
+        var btnDica = document.getElementById("btn-dica-enigma");
+        var btnPular = document.getElementById("btn-pular-enigma");
+
+        if (btnResp) {
+          btnResp.onclick = function () {
+            var input = document.getElementById("enigma-resposta");
+            var fb = document.getElementById("enigma-feedback");
+            var chute = input ? input.value.toLowerCase().trim() : "";
+            if (!chute) return;
+            if (enigmaAtual.respostas.indexOf(chute) !== -1) {
+              ganharMoedas(15);
+              estado.enigmaNum = Number(estado.enigmaNum || 1) + 1;
+              salvarEstado();
+              if (fb) fb.textContent = "Acertou! +15 moedas. Proximo enigma...";
+              setTimeout(gerarEnigma, 900);
+            } else if (fb) {
+              fb.textContent = "Ainda nao e essa. Tente outra ou veja uma dica.";
+            }
+          };
         }
-      });
 
-      document.getElementById("btn-dica-enigma").addEventListener("click", () => {
-        document.getElementById("enigma-feedback").textContent = "Dica: " + enigmaAtual.dica;
-      });
+        if (btnDica) {
+          btnDica.onclick = function () {
+            var fb = document.getElementById("enigma-feedback");
+            if (fb && enigmaAtual) fb.textContent = "Dica: " + enigmaAtual.dica;
+          };
+        }
 
-      document.getElementById("btn-pular-enigma").addEventListener("click", () => {
-        estado.enigmaNum++;
-        salvarEstado();
-        gerarEnigma();
-      });
+        if (btnPular) {
+          btnPular.onclick = function () {
+            estado.enigmaNum = Number(estado.enigmaNum || 1) + 1;
+            salvarEstado();
+            gerarEnigma();
+          };
+        }
+      }
 
       // QUIZ INFINITO
-      const bancoQuiz = [
+      var bancoQuiz = [
         { q: "Qual planeta e conhecido como Planeta Vermelho?", o: ["Venus", "Marte", "Jupiter", "Mercurio"], c: 1 },
         { q: "Qual e o maior oceano da Terra?", o: ["Atlantico", "Indico", "Pacifico", "Artico"], c: 2 },
         { q: "Quantos segundos tem um minuto?", o: ["30", "45", "60", "90"], c: 2 },
@@ -653,48 +194,59 @@
         { q: "Quantos lados tem um hexagono?", o: ["5", "6", "7", "8"], c: 1 }
       ];
 
-      let travadoQuiz = false;
+      var travadoQuiz = false;
 
       function renderizarQuiz() {
         travadoQuiz = false;
-        const item = bancoQuiz[(estado.quizNum - 1) % bancoQuiz.length];
-        document.getElementById("quiz-badge").textContent = "QUIZ #" + String(estado.quizNum).padStart(3, "0");
-        document.getElementById("quiz-pergunta").textContent = item.q;
-        document.getElementById("quiz-feedback").textContent = "";
+        var idx = (Math.max(1, Number(estado.quizNum || 1)) - 1) % bancoQuiz.length;
+        var item = bancoQuiz[idx];
+        var badge = document.getElementById("quiz-badge");
+        var perg = document.getElementById("quiz-pergunta");
+        var fb = document.getElementById("quiz-feedback");
+        var opcoesDiv = document.getElementById("quiz-opcoes");
 
-        const opcoesDiv = document.getElementById("quiz-opcoes");
+        if (badge) badge.textContent = "QUIZ #" + String(estado.quizNum).padStart(3, "0");
+        if (perg) perg.textContent = item.q;
+        if (fb) fb.textContent = "";
+        if (!opcoesDiv) return;
+
         opcoesDiv.innerHTML = "";
+        for (var i = 0; i < item.o.length; i++) {
+          (function (texto, escolhaIdx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opcao-btn";
+            btn.textContent = texto;
+            btn.onclick = function () {
+              if (travadoQuiz) return;
+              travadoQuiz = true;
 
-        item.o.forEach((texto, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opcao-btn";
-          btn.textContent = texto;
-          btn.addEventListener("click", () => {
-            if (travadoQuiz) return;
-            travadoQuiz = true;
-            document.querySelectorAll("#quiz-opcoes .opcao-btn").forEach((b) => (b.disabled = true));
+              var todos = opcoesDiv.getElementsByTagName("button");
+              for (var k = 0; k < todos.length; k++) {
+                todos[k].disabled = true;
+              }
 
-            if (idx === item.c) {
-              btn.classList.add("correta");
-              ganharMoedas(10);
-              document.getElementById("quiz-feedback").textContent = "Acertou! +10 moedas. Proxima pergunta...";
-            } else {
-              btn.classList.add("errada");
-              document.querySelectorAll("#quiz-opcoes .opcao-btn")[item.c].classList.add("correta");
-              document.getElementById("quiz-feedback").textContent = 'Resposta certa: "' + item.o[item.c] + '". Proxima pergunta...';
-            }
+              if (escolhaIdx === item.c) {
+                btn.classList.add("correta");
+                ganharMoedas(10);
+                if (fb) fb.textContent = "Acertou! +10 moedas. Proxima pergunta...";
+              } else {
+                btn.classList.add("errada");
+                if (todos[item.c]) todos[item.c].classList.add("correta");
+                if (fb) fb.textContent = 'Resposta certa: "' + item.o[item.c] + '". Proxima pergunta...';
+              }
 
-            estado.quizNum++;
-            salvarEstado();
-            setTimeout(renderizarQuiz, 1100);
-          });
-          opcoesDiv.appendChild(btn);
-        });
+              estado.quizNum = Number(estado.quizNum || 1) + 1;
+              salvarEstado();
+              setTimeout(renderizarQuiz, 1000);
+            };
+            opcoesDiv.appendChild(btn);
+          })(item.o[i], i);
+        }
       }
 
       // 13 JOGOS
-      const catalogoJogos = [
+      var catalogoJogos = [
         { id: "memoria", nome: "1. Memoria", desc: "Combine os pares de simbolos.", recompensa: 20 },
         { id: "caca", nome: "2. Caca-palavras", desc: "Marque as letras de MISTERIO.", recompensa: 20 },
         { id: "relampago", nome: "3. Desafio Relampago", desc: "Acerte a jogada rapida.", recompensa: 15 },
@@ -710,113 +262,367 @@
         { id: "porta", nome: "13. Porta do Tesouro", desc: "Escolha a porta certa.", recompensa: 15 }
       ];
 
-      const listaJogosEl = document.getElementById("lista-jogos");
-      catalogoJogos.forEach((j) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML =
-          "<div><h3>" + j.nome + "</h3><p>" + j.desc + "</p></div>" +
-          '<button type="button" class="btn btn-primario">Jogar (+' + j.recompensa + " moedas)</button>";
-        card.querySelector("button").addEventListener("click", () => abrirJogo(j));
-        listaJogosEl.appendChild(card);
-      });
+      function renderizarJogos() {
+        var listaJogosEl = document.getElementById("lista-jogos");
+        if (!listaJogosEl) return;
+        listaJogosEl.innerHTML = "";
+
+        for (var i = 0; i < catalogoJogos.length; i++) {
+          (function (jogo) {
+            var card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML =
+              "<div><h3>" + jogo.nome + "</h3><p>" + jogo.desc + "</p></div>" +
+              '<button type="button" class="btn btn-primario">Jogar (+' + jogo.recompensa + " moedas)</button>";
+            var btn = card.getElementsByTagName("button")[0];
+            btn.onclick = function () {
+              abrirJogo(jogo);
+            };
+            listaJogosEl.appendChild(card);
+          })(catalogoJogos[i]);
+        }
+
+        var btnFechar = document.getElementById("btn-fechar-arena");
+        if (btnFechar) {
+          btnFechar.onclick = function () {
+            var arena = document.getElementById("arena-jogo");
+            if (arena) arena.style.display = "none";
+          };
+        }
+      }
 
       function abrirJogo(jogo) {
-        const arena = document.getElementById("arena-jogo");
-        const conteudo = document.getElementById("arena-conteudo");
-        const feedback = document.getElementById("arena-feedback");
+        var arena = document.getElementById("arena-jogo");
+        var conteudo = document.getElementById("arena-conteudo");
+        var feedback = document.getElementById("arena-feedback");
+        var titulo = document.getElementById("arena-titulo");
+        if (!arena || !conteudo) return;
 
         arena.style.display = "block";
-        document.getElementById("arena-titulo").textContent = jogo.nome;
-        feedback.textContent = "";
+        if (titulo) titulo.textContent = jogo.nome;
+        if (feedback) feedback.textContent = "";
         conteudo.innerHTML = "";
         arena.scrollIntoView({ behavior: "smooth" });
 
         if (jogo.id === "memoria") {
-          const pares = ["A", "B", "C", "D"];
-          const cartas = pares.concat(pares).sort(() => Math.random() - 0.5);
-          let abertas = [];
-          let achados = 0;
-          const grid = document.createElement("div");
+          var pares = ["A", "B", "C", "D"];
+          var cartas = pares.concat(pares).sort(function () { return Math.random() - 0.5; });
+          var abertas = [];
+          var achados = 0;
+          var grid = document.createElement("div");
           grid.className = "grid-memoria";
 
-          cartas.forEach((sim) => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "carta-mem";
-            b.textContent = "?";
-            b.addEventListener("click", () => {
-              if (b.classList.contains("aberta") || abertas.length === 2) return;
-              b.classList.add("aberta");
-              b.textContent = sim;
-              abertas.push({ b, sim });
-              if (abertas.length === 2) {
-                if (abertas[0].sim === abertas[1].sim) {
-                  achados++;
-                  abertas = [];
-                  if (achados === pares.length) {
-                    ganharMoedas(jogo.recompensa);
-                    feedback.textContent = "Venceu! +" + jogo.recompensa + " moedas.";
-                  }
-                } else {
-                  setTimeout(() => {
-                    abertas[0].b.classList.remove("aberta");
-                    abertas[1].b.classList.remove("aberta");
-                    abertas[0].b.textContent = "?";
-                    abertas[1].b.textContent = "?";
+          for (var i = 0; i < cartas.length; i++) {
+            (function (sim) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "carta-mem";
+              b.textContent = "?";
+              b.onclick = function () {
+                if (b.classList.contains("aberta") || abertas.length === 2) return;
+                b.classList.add("aberta");
+                b.textContent = sim;
+                abertas.push({ b: b, sim: sim });
+                if (abertas.length === 2) {
+                  if (abertas[0].sim === abertas[1].sim) {
+                    achados++;
                     abertas = [];
-                  }, 650);
+                    if (achados === pares.length) {
+                      ganharMoedas(jogo.recompensa);
+                      if (feedback) feedback.textContent = "Venceu! +" + jogo.recompensa + " moedas.";
+                    }
+                  } else {
+                    var parTemp = abertas.slice();
+                    abertas = [];
+                    setTimeout(function () {
+                      parTemp[0].b.classList.remove("aberta");
+                      parTemp[1].b.classList.remove("aberta");
+                      parTemp[0].b.textContent = "?";
+                      parTemp[1].b.textContent = "?";
+                    }, 650);
+                  }
                 }
-              }
-            });
-            grid.appendChild(b);
-          });
+              };
+              grid.appendChild(b);
+            })(cartas[i]);
+          }
           conteudo.appendChild(grid);
         } else if (jogo.id === "caca") {
           conteudo.innerHTML = '<p style="margin-bottom:8px;">Marque as letras de <b>MISTERIO</b>:</p>';
-          const alvo = "MISTERIO".split("");
-          const grade = alvo.concat(["X", "Y", "Z", "W", "K", "L", "N", "P"]).sort(() => Math.random() - 0.5);
-          const wrap = document.createElement("div");
+          var alvo = "MISTERIO".split("");
+          var grade = alvo.concat(["X", "Y", "Z", "W", "K", "L", "N", "P"]).sort(function () { return Math.random() - 0.5; });
+          var wrap = document.createElement("div");
           wrap.style.display = "grid";
           wrap.style.gridTemplateColumns = "repeat(4, 42px)";
           wrap.style.gap = "8px";
-          let marcados = [];
+          var marcados = [];
 
-          grade.forEach((ch, i) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "cel-caca";
-            btn.textContent = ch;
-            btn.addEventListener("click", () => {
-              btn.classList.toggle("marcada");
-              if (marcados.includes(i)) marcados = marcados.filter((x) => x !== i);
-              else marcados.push(i);
-              const formadas = marcados.map((idx) => grade[idx]).sort().join("");
-              if (formadas === alvo.slice().sort().join("")) {
-                ganharMoedas(jogo.recompensa);
-                feedback.textContent = "Palavra encontrada! +" + jogo.recompensa + " moedas.";
-              }
-            });
-            wrap.appendChild(btn);
-          });
+          for (var j = 0; j < grade.length; j++) {
+            (function (ch, pos) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "cel-caca";
+              btn.textContent = ch;
+              btn.onclick = function () {
+                btn.classList.toggle("marcada");
+                var idxMarcado = marcados.indexOf(pos);
+                if (idxMarcado !== -1) marcados.splice(idxMarcado, 1);
+                else marcados.push(pos);
+
+                var formadas = [];
+                for (var m = 0; m < marcados.length; m++) formadas.push(grade[marcados[m]]);
+                if (formadas.sort().join("") === alvo.slice().sort().join("")) {
+                  ganharMoedas(jogo.recompensa);
+                  if (feedback) feedback.textContent = "Palavra encontrada! +" + jogo.recompensa + " moedas.";
+                }
+              };
+              wrap.appendChild(btn);
+            })(grade[j], j);
+          }
           conteudo.appendChild(wrap);
         } else if (jogo.id === "matematica") {
-          const a = Math.floor(Math.random() * 12) + 4;
-          const b = Math.floor(Math.random() * 12) + 4;
-          const resp = a + b;
+          var a = Math.floor(Math.random() * 12) + 4;
+          var b = Math.floor(Math.random() * 12) + 4;
+          var resp = a + b;
           conteudo.innerHTML =
             "<p style='font-size:20px;margin-bottom:10px;'>Quanto e <b>" + a + " + " + b + "</b>?</p>" +
             '<input type="number" id="mat-in" class="input-texto" style="max-width:160px;" />' +
             '<button type="button" class="btn btn-primario" id="mat-ok">Confirmar</button>';
-          document.getElementById("mat-ok").addEventListener("click", () => {
+          document.getElementById("mat-ok").onclick = function () {
             if (Number(document.getElementById("mat-in").value) === resp) {
               ganharMoedas(jogo.recompensa);
-              feedback.textContent = "Acertou! +" + jogo.recompensa + " moedas.";
-            } else {
+              if (feedback) feedback.textContent = "Acertou! +" + jogo.recompensa + " moedas.";
+            } else if (feedback) {
               feedback.textContent = "Era " + resp + ". Tente de novo!";
             }
-          });
+          };
         } else if (jogo.id === "codigo") {
-          const alvo = Math.floor(Math.random() * 10) + 1;
+          var segredo = Math.floor(Math.random() * 10) + 1;
           conteudo.innerHTML =
             '<p style="margin-bottom:10px;">Digite um numero de <b>1 a 10</b>:</p>' +
+            '<input type="number" id="cod-in" min="1" max="10" class="input-texto" style="max-width:160px;" />' +
+            '<button type="button" class="btn btn-primario" id="cod-ok">Abrir</button>';
+          document.getElementById("cod-ok").onclick = function () {
+            var val = document.getElementById("cod-in").value;
+            if (Number(val) === segredo) {
+              ganharMoedas(jogo.recompensa);
+              if (feedback) feedback.textContent = "Cofre aberto! +" + jogo.recompensa + " moedas.";
+            } else if (feedback) {
+              feedback.textContent = "Nao era " + val + ". Tente outro!";
+            }
+          };
+        } else {
+          conteudo.innerHTML = '<button type="button" class="btn btn-primario" id="btn-jogar-rodada">Jogar rodada</button>';
+          document.getElementById("btn-jogar-rodada").onclick = function () {
+            if (Math.random() >= 0.35) {
+              ganharMoedas(jogo.recompensa);
+              if (feedback) feedback.textContent = "Mandou bem! +" + jogo.recompensa + " moedas.";
+            } else if (feedback) {
+              feedback.textContent = "Quase! Clique em Jogar rodada de novo.";
+            }
+          };
+        }
+      }
+
+      // 10 LENDAS COM CAPA E LEITOR
+      var lendas = [
+        { titulo: "O Farol da Nevoa Eterna", simbolo: "I", cor: "linear-gradient(135deg, #2b1322, #120910)", resumo: "Uma torre antiga na neblina costeira.", texto: ["Na costa norte, o Farol da Nevoa Eterna surge quando o nevoeiro desce sobre as rochas.", "Dizem que sua luz mostra o caminho de volta a quem busca a verdade."] },
+        { titulo: "A Biblioteca Submersa", simbolo: "II", cor: "linear-gradient(135deg, #1b1836, #0d0a17)", resumo: "Paginas preservadas sob um lago calmo.", texto: ["Sob um lago profundo, saloes de pedra guardam livros antigos.", "Apenas quem le com calma descobre o final de cada relato."] },
+        { titulo: "O Relojoeiro das Sombras", simbolo: "III", cor: "linear-gradient(135deg, #381824, #14090e)", resumo: "Engrenagens que marcam momentos esquecidos.", texto: ["Em um beco estreito, um relojoeiro ajustava ponteiros de prata.", "Cada batida abria uma nova pista no misterio."] },
+        { titulo: "A Ponte dos Suspiros de Pedra", simbolo: "IV", cor: "linear-gradient(135deg, #24192e, #0e0a14)", resumo: "Uma ponte silenciosa sobre o abismo.", texto: ["Sobre um vale fundo, uma ponte de pedra guarda os passos de quem passa.", "A lenda diz que ela reconhece viajantes atentos."] },
+        { titulo: "O Guardiao do Vale Rubro", simbolo: "V", cor: "linear-gradient(135deg, #421624, #17080d)", resumo: "Runas antigas em um vale avermelhado.", texto: ["No centro do vale, o chao ganha tons vinho ao entardecer.", "As runas respondem a quem explora o lugar."] },
+        { titulo: "A Carta no Fundo do Poco", simbolo: "VI", cor: "linear-gradient(135deg, #1c2733, #0b1016)", resumo: "Uma mensagem selada ha geracoes.", texto: ["No fundo de um poco seco, uma carta espera ser encontrada.", "Cada leitor enxerga nela um novo enigma."] },
+        { titulo: "O Jardim das Flores de Vidro", simbolo: "VII", cor: "linear-gradient(135deg, #2b1d36, #110b17)", resumo: "Petala translucida ao vento da noite.", texto: ["Entre muros de pedra, flores de vidro brilham a noite.", "O vento suave anuncia mudancas no tempo."] },
+        { titulo: "A Chave da Cidade Cinza", simbolo: "VIII", cor: "linear-gradient(135deg, #232026, #0d0c0f)", resumo: "Uma chave antiga em ruinas esquecidas.", texto: ["Ninguem sabe qual porta essa chave abre de verdade.", "Mas todos que a acham seguem a trilha."] },
+        { titulo: "O Espelho do Crepusculo", simbolo: "IX", cor: "linear-gradient(135deg, #361b26, #13090e)", resumo: "Reflexos do entardecer em salas fechadas.", texto: ["Mesmo sem janelas, o espelho reflete o ceu ao entardecer.", "E um dos simbolos do Mystery Hub."] },
+        { titulo: "A Ultima Constelacao", simbolo: "X", cor: "linear-gradient(135deg, #261938, #0e0917)", resumo: "Estrelas que guiam o fim da jornada.", texto: ["Acima das montanhas, uma constelacao fecha o mapa.", "Quem a observa encontra um novo comeco."] }
+      ];
+
+      function renderizarLendas() {
+        var listaLendasEl = document.getElementById("lista-lendas");
+        if (!listaLendasEl) return;
+        listaLendasEl.innerHTML = "";
+
+        for (var i = 0; i < lendas.length; i++) {
+          (function (lenda, idx) {
+            var card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML =
+              '<div><div class="capa-lenda" style="background:' + lenda.cor + ';">' +
+              '<span class="simbolo-capa">' + lenda.simbolo + "</span>" +
+              '<span class="badge" style="margin-bottom:6px;width:fit-content;">LENDA #' + String(idx + 1).padStart(2, "0") + "</span>" +
+              '<h3 style="margin:0;">' + lenda.titulo + "</h3></div><p>" + lenda.resumo + "</p></div>" +
+              '<button type="button" class="btn">Ler lenda</button>';
+            var btn = card.getElementsByTagName("button")[0];
+            btn.onclick = function () {
+              var leitor = document.getElementById("leitor-lenda");
+              var badge = document.getElementById("leitor-badge");
+              var tit = document.getElementById("leitor-titulo");
+              var corpo = document.getElementById("leitor-corpo");
+              if (badge) badge.textContent = "LENDA #" + String(idx + 1).padStart(2, "0");
+              if (tit) tit.textContent = lenda.titulo;
+              if (corpo) corpo.innerHTML = lenda.texto.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+              if (leitor) {
+                leitor.style.display = "block";
+                leitor.scrollIntoView({ behavior: "smooth" });
+              }
+            };
+            listaLendasEl.appendChild(card);
+          })(lendas[i], i);
+        }
+
+        var btnFechar = document.getElementById("btn-fechar-lenda");
+        if (btnFechar) {
+          btnFechar.onclick = function () {
+            var leitor = document.getElementById("leitor-lenda");
+            if (leitor) leitor.style.display = "none";
+          };
+        }
+      }
+
+      // EVENTOS
+      var eventosLista = [
+        { id: "ev_lua_nova", nome: "Noite da Lua Nova", desc: "Bonus especial do evento ativo.", premio: 50 },
+        { id: "ev_arquivos", nome: "Caca aos Arquivos Antigos", desc: "Recompensa para quem explora o hub.", premio: 75 }
+      ];
+
+      function renderizarEventos() {
+        var wrap = document.getElementById("lista-eventos");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+
+        for (var i = 0; i < eventosLista.length; i++) {
+          (function (ev) {
+            var pegou = estado.eventosResgatados.indexOf(ev.id) !== -1;
+            var card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML =
+              '<div><span class="badge">EVENTO ATIVO</span><h3>' + ev.nome + "</h3><p>" + ev.desc + "</p></div>" +
+              '<button type="button" class="btn ' + (pegou ? "" : "btn-primario") + '" ' + (pegou ? "disabled" : "") + ">" +
+              (pegou ? "Resgatado" : "Resgatar +" + ev.premio + " moedas") + "</button>";
+            if (!pegou) {
+              var btn = card.getElementsByTagName("button")[0];
+              btn.onclick = function () {
+                estado.eventosResgatados.push(ev.id);
+                ganharMoedas(ev.premio);
+                renderizarEventos();
+              };
+            }
+            wrap.appendChild(card);
+          })(eventosLista[i]);
+        }
+      }
+
+      // LOJA
+      var itensLoja = [
+        { id: "titulo_fundador", nome: "Titulo: Fundador do Mystery Hub", preco: 0, tipo: "titulo", valor: "Fundador do Mystery Hub" },
+        { id: "titulo_mestre", nome: "Titulo: Mestre dos Enigmas", preco: 60, tipo: "titulo", valor: "Mestre dos Enigmas" },
+        { id: "titulo_cronista", nome: "Titulo: Cronista das Lendas", preco: 90, tipo: "titulo", valor: "Cronista das Lendas" },
+        { id: "avatar_vip", nome: "Avatar VIP: JC", preco: 40, tipo: "avatar", valor: "JC" },
+        { id: "avatar_mestre", nome: "Avatar Mestre: MH", preco: 50, tipo: "avatar", valor: "MH" }
+      ];
+
+      function renderizarLoja() {
+        var wrap = document.getElementById("lista-loja");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+
+        for (var i = 0; i < itensLoja.length; i++) {
+          (function (item) {
+            var tem = estado.itensComprados.indexOf(item.id) !== -1;
+            var card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML =
+              '<div><span class="badge">' + (tem ? "NO INVENTARIO" : item.preco + " MOEDAS") + "</span><h3>" + item.nome + "</h3><p>Item personalizavel para o perfil.</p></div>" +
+              '<button type="button" class="btn ' + (tem ? "" : "btn-primario") + '" ' + (tem ? "disabled" : "") + ">" +
+              (tem ? "Adquirido" : "Comprar") + "</button>";
+            if (!tem) {
+              var btn = card.getElementsByTagName("button")[0];
+              btn.onclick = function () {
+                if (estado.moedas < item.preco) {
+                  alert("Moedas insuficientes! Jogue mais para ganhar moedas.");
+                  return;
+                }
+                estado.moedas -= item.preco;
+                estado.itensComprados.push(item.id);
+                if (item.tipo === "avatar") estado.avatar = item.valor;
+                if (item.tipo === "titulo") estado.titulo = item.valor;
+                salvarEstado();
+                renderizarLoja();
+              };
+            }
+            wrap.appendChild(card);
+          })(itensLoja[i]);
+        }
+      }
+
+      // PERFIL
+      function preencherFormularioPerfil() {
+        var elNome = document.getElementById("perfil-nome-input");
+        var elAvatar = document.getElementById("perfil-avatar-input");
+        var elBio = document.getElementById("perfil-bio-input");
+        var elFb = document.getElementById("perfil-feedback");
+        var select = document.getElementById("perfil-titulo-select");
+
+        if (elNome) elNome.value = estado.nome;
+        if (elAvatar) elAvatar.value = estado.avatar;
+        if (elBio) elBio.value = estado.bio;
+        if (elFb) elFb.textContent = "";
+        if (!select) return;
+
+        select.innerHTML = "";
+        var titulos = [];
+        for (var i = 0; i < itensLoja.length; i++) {
+          if (itensLoja[i].tipo === "titulo" && estado.itensComprados.indexOf(itensLoja[i].id) !== -1) {
+            titulos.push(itensLoja[i].valor);
+          }
+        }
+        if (titulos.indexOf(estado.titulo) === -1) titulos.unshift(estado.titulo);
+
+        for (var j = 0; j < titulos.length; j++) {
+          var opt = document.createElement("option");
+          opt.value = titulos[j];
+          opt.textContent = titulos[j];
+          if (titulos[j] === estado.titulo) opt.selected = true;
+          select.appendChild(opt);
+        }
+      }
+
+      function ligarPerfil() {
+        var btnSalvar = document.getElementById("btn-salvar-perfil");
+        if (!btnSalvar) return;
+        btnSalvar.onclick = function () {
+          var novoNome = document.getElementById("perfil-nome-input").value.trim();
+          var novoAvatar = document.getElementById("perfil-avatar-input").value.trim();
+          if (novoNome) estado.nome = novoNome;
+          if (novoAvatar) estado.avatar = novoAvatar;
+          estado.titulo = document.getElementById("perfil-titulo-select").value;
+          estado.bio = document.getElementById("perfil-bio-input").value.trim();
+          salvarEstado();
+          var fb = document.getElementById("perfil-feedback");
+          if (fb) fb.textContent = "Perfil salvo!";
+        };
+      }
+
+      function iniciarApp() {
+        atualizarTopo();
+        ligarBotoesNavegacao();
+        ligarEnigmas();
+        ligarPerfil();
+        gerarEnigma();
+        renderizarQuiz();
+        renderizarJogos();
+        renderizarLendas();
+        renderizarEventos();
+        renderizarLoja();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarApp);
+      } else {
+        iniciarApp();
+      }
+    })();
+  </script>
+</body>
+</html>
